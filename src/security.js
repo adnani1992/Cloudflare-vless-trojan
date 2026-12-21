@@ -53,7 +53,7 @@ export function parseProxyEndpoint(input) {
 }
 
 export async function constantTimeSecretMatch(candidate, expected) {
-  if (typeof candidate !== "string" || typeof expected !== "string") return false;
+  if (typeof candidate !== "string" || typeof expected !== "string") return false;\n  if (candidate.length === 0 || expected.length === 0) return false;
   if (candidate.length > MAX_SECRET_LENGTH || expected.length > MAX_SECRET_LENGTH) return false;
 
   const encoder = new TextEncoder();
