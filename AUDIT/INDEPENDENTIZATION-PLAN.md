@@ -44,3 +44,35 @@ This is an audit record only. No worker source, UUID/password setting, Cloudflar
 - Worker secrets are configured privately.
 - ProxyIP and domain dependencies are owner-controlled or explicitly authorized.
 - Test deployment and Android client connection are verified before production cutover.
+
+
+## Security and operational findings from source review
+
+### VLESS Worker
+- The readable source contains a publicly documented example UUID as its default credential. It must be replaced with a newly generated private UUID before any deployment.
+- `isValidIP()` uses a regular expression that accepts every string. A value supplied through the `/pyip=` path is therefore not actually validated as an IP address or hostname.
+- Proxy destination, port, and credentials are held in module-level mutable variables and are modified while handling requests. Concurrent requests can interfere with one another; request-specific values should remain local to the request.
+- The fallback request handler can proxy to a configured hostname and rewrites forwarding headers. This behavior needs an explicit allowlist and privacy review before production use.
+
+### Trojan Worker
+- The readable source contains a publicly documented example password as its default credential. It is not a secret and must never be used in a live deployment.
+- It has the same permissive `isValidIP()` check and mutable module-level proxy configuration pattern.
+- The source includes a hand-written parsing and forwarding path that requires protocol-level tests, malformed-frame tests, and concurrent-request tests before it can be trusted.
+
+### Cloudflare deployment state
+- The connected Cloudflare account currently exposes two Worker scripts, both named for an unrelated KuCoin research project. No VLESS/Trojan Worker was identified in the account's script list.
+- No Cloudflare Worker was created, modified, or deployed as part of this audit.
+
+### License review status
+- The main upstream `yonggekkk/Cloudflare-vless-trojan` repository has no SPDX license declared in GitHub metadata and its root LICENSE path was not found. Treat its code as not cleared for redistribution.
+- GitHub metadata reports GPL-2.0 for `ca110us/epeius`, MIT for `emn178/js-sha256`, MIT for `badafans/Cloudflare-IP-SpeedTest`, and GPL-3.0 for `XIU2/CloudflareSpeedTest`.
+- The cited `3Kmfi6HP/EDtunnel` repository could not be resolved through the connected GitHub API at audit time. Its exact source and license remain unverified.
+- Because the upstream project combines components with different licenses, a single MIT file at the top level of the user's copy does not establish redistribution permission for the combined codebase. Do not copy or publish upstream Worker code until provenance, exact component versions, and license compatibility are resolved.
+
+## Clean-room implementation gate
+A new Worker should be authored independently from protocol specifications and Cloudflare's documented socket APIs, not by editing or copying the unlicensed combined upstream. Before deployment it needs:
+1. Per-request immutable configuration and private UUID/password secrets.
+2. Strict UUID, hostname, IP, port, path, and WebSocket upgrade validation.
+3. No public default credentials, no unrestricted reverse-proxy fallback, and no spoofed client identity headers.
+4. VLESS and Trojan handshake tests, invalid-auth tests, malformed-frame tests, concurrency tests, and Cloudflare staging smoke tests.
+5. A user-controlled or explicitly authorized outbound proxy endpoint; no third-party proxy endpoint should be assumed to belong to the user.
