@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node -e \"JSON.parse(require('fs').readFileSync('wrangler.jsonc','utf8'))\" && node --check src/worker.js && node --check src/security.js && node --check src/protocol-vless.js && node --test"
+    "check": "node -e \"JSON.parse(require('fs').readFileSync('wrangler.jsonc','utf8'))\" && node --check src/worker.js && node --check src/worker-core.js && node --check src/security.js && node --check src/protocol-vless.js && node --check src/vless-handler.js && node --test"
   },
   "engines": {
     "node": ">=22"
