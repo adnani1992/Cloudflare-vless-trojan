@@ -89,7 +89,8 @@ This document is an implementation boundary and plan, not a claim that a working
 ## Implementation progress (2026-12-21)
 
 - Clean-room health/security scaffold and VLESS TCP WebSocket handler committed on the audit branch: yes.
-- VLESS TCP over WebSocket: parser and relay handler implemented, but intentionally disabled and not yet end-to-end verified.\n- Trojan: not implemented; no support is claimed.
+- VLESS TCP over WebSocket: parser and relay handler implemented, but intentionally disabled and not yet end-to-end verified.
+- Trojan: not implemented; no support is claimed.
 - Automated local validation: 16 unit tests pass under Node.js 22 (local execution).
 - GitHub Actions includes a live health/readiness smoke test against the isolated audit Worker; latest run must pass before CI is called green.
 - Test Worker deployment: isolated audit Worker deployed with VLESS route gated off; no production route or domain.
