@@ -251,9 +251,9 @@ The branch `work/independent-audit-2026-12-21` contains a separately authored Wo
 
 - The original upstream Worker files remain legacy material under license/provenance review.
 - Do not use the public example UUID or Trojan password shown in the legacy documentation.
-- The clean-room Worker exposes health/readiness endpoints only. VLESS and Trojan data-plane handlers are not enabled.
+- The clean-room Worker exposes health/readiness endpoints and a gated VLESS-over-WebSocket TCP relay. The VLESS route remains disabled until a private UUID is configured, an explicit enable flag is set, and end-to-end verification is recorded. Trojan is not implemented yet.
 - No Cloudflare deployment, DNS change, Spectrum application, or production secret has been created by this branch.
-- The Wrangler configuration targets an isolated audit Worker name and does not declare production routes or domains.
+- The Wrangler configuration targets an isolated audit Worker name and does not declare production routes or domains. The audit Worker is deployed on workers.dev for health checks only; its VLESS data plane remains gated off.
 - Cloudflare Spectrum Worker-origin TCP/UDP is a possible additional route, currently Public Beta and subject to zone plan/availability. A zone must exist in the Cloudflare account before this route can be configured.
 - The current implementation is not accepted for end-user VPN use until protocol handlers, security tests, Cloudflare staging checks, and Android client tests all pass.
 
