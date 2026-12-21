@@ -78,7 +78,7 @@ Required implementation properties:
 - VPS dependency: none assumed.
 - Legacy source license/provenance cleared: no.
 - VLESS TCP over WebSocket parser and gated relay handler implemented on the audit branch: yes.
-- Trojan data-plane handler: not implemented.
+- Trojan TCP over WebSocket parser, SHA-224 authentication, and gated relay handler implemented: yes.
 - Isolated audit Worker deployed on workers.dev with the VLESS route disabled until private credentials and E2E verification are supplied: yes.
 - Android client end-to-end connection verified: no.
 - Production release approved: no.
@@ -91,7 +91,7 @@ This document is an implementation boundary and plan, not a claim that a working
 - Clean-room health/security scaffold and VLESS TCP WebSocket handler committed on the audit branch: yes.
 - VLESS TCP over WebSocket: parser and relay handler implemented, but intentionally disabled and not yet end-to-end verified.
 - Trojan: not implemented; no support is claimed.
-- Automated local validation: 16 unit tests pass under Node.js 22 (local execution).
+- Automated local validation: 22 unit tests pass under Node.js 22 (local execution); SHA-224 cross-checked against Node crypto for four inputs.
 - GitHub Actions includes a live health/readiness smoke test against the isolated audit Worker; latest run must pass before CI is called green.
-- Test Worker deployment: isolated audit Worker deployed with VLESS route gated off; no production route or domain.
-- Android end-to-end connection: not verified.
+- Test Worker deployment: isolated audit Worker deployed at `adnani-vless-trojan-audit.tir140412.workers.dev`; VLESS and Trojan routes are gated off; no production route or custom domain.
+- Android end-to-end connection: not verified.\n- Cloudflare Worker secret bindings: none configured.\n- Cloudflare account Zone: none found in latest inventory.
