@@ -89,7 +89,7 @@ This document is an implementation boundary and plan, not a claim that a working
 
 - Clean-room health/security scaffold committed on the audit branch: yes.
 - VLESS/Trojan data-plane handlers: not implemented yet; no live protocol capability is claimed.
-- Automated local validation: 8 unit tests are defined; prior pass claim was not supported by a completed CI run. CI verification is pending.
-- GitHub Actions validation: verify the latest run before treating the branch as passing.
-- Test Worker deployment: not performed.
+- Automated local validation: 9 unit tests pass under Node.js 22 (local execution).
+- GitHub Actions includes a live health/readiness smoke test against the isolated audit Worker; latest run must pass before CI is called green.
+- Test Worker deployment: health-only audit Worker deployed; no production route or domain.
 - Android end-to-end connection: not verified.
