@@ -41,9 +41,10 @@ export function parseProxyEndpoint(input) {
     : rawHost;
 
   const isIpv6 = host.includes(":");
+  const looksLikeIpv4 = /^\\d+(?:\\.\\d+){3}$/.test(host);
   const validHost = isIpv6
     ? rawHost.startsWith("[") && rawHost.endsWith("]")
-    : (isStrictIpv4(host) || isValidDnsName(host));
+    : (looksLikeIpv4 ? isStrictIpv4(host) : isValidDnsName(host));
   if (!validHost) return null;
 
   const port = url.port === "" ? 443 : Number(url.port);
