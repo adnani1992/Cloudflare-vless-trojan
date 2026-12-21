@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "adnani-vless-trojan-audit",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-21",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    },
+    "redact_query_string": true
+  },
+  "vars": {
+    "VLESS_ENABLED": "false",
+    "VLESS_E2E_VERIFIED": "false",
+    "TROJAN_ENABLED": "false",
+    "TROJAN_E2E_VERIFIED": "false",
+    "VLESS_PATH": "/vless",
+    "TROJAN_PATH": "/trojan"
+  }
+}

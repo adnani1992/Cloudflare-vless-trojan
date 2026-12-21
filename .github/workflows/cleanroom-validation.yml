@@ -1,0 +1,35 @@
+name: Clean-room validation
+
+on:
+  push:
+    branches:
+      - work/independent-audit-2026-12-21
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax and unit tests
+        run: npm run check
+
+      - name: Smoke test deployed audit Worker
+        env:
+          AUDIT_WORKER_URL: https://adnani-vless-trojan-audit.tir140412.workers.dev
+        run: |
+          curl --fail --silent --show-error "$AUDIT_WORKER_URL/health" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const x=JSON.parse(s);if(x.ok!==true||x.mode!=='clean-room-tcp-ws-staging')process.exit(1)})"
+          status=$(curl --silent --show-error --output /tmp/ready.json --write-out '%{http_code}' "$AUDIT_WORKER_URL/ready")
+          test "$status" = "503"
+          node -e "const x=JSON.parse(require('fs').readFileSync('/tmp/ready.json','utf8'));if(x.ready!==false)process.exit(1)"

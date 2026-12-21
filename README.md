@@ -242,3 +242,22 @@ ProxyIP是否有效影响着能否访问CF网站，比如CF官网、X推特、Ch
 
 ### 代码来源：[ca110us](https://github.com/ca110us/epeius)、[emn178](https://github.com/emn178/js-sha256/blob/master/src/sha256.js)、[3Kmfi6HP](https://github.com/3Kmfi6HP/EDtunnel)、[badafans](https://github.com/badafans/Cloudflare-IP-SpeedTest)、[XIU2](https://github.com/XIU2/CloudflareSpeedTest)
 ### 声明：所有代码来源于Github社区，并通过ChatGPT进行整合
+
+---
+
+## ADNANI clean-room branch status
+
+The branch `work/independent-audit-2026-12-21` contains a separately authored Worker health/security scaffold and automated tests. It is intentionally not a live VPN service yet.
+
+- The original upstream Worker files remain legacy material under license/provenance review.
+- Do not use the public example UUID or Trojan password shown in the legacy documentation.
+- The clean-room Worker exposes health/readiness endpoints plus gated VLESS and Trojan over WebSocket TCP relays. Both data-plane routes remain disabled until private credentials are configured, explicit enable flags are set, and end-to-end verification is recorded. UDP relay is not implemented.
+- No Cloudflare deployment, DNS change, Spectrum application, or production secret has been created by this branch.
+- The Wrangler configuration targets an isolated audit Worker name and does not declare production routes or domains. The audit Worker is deployed on workers.dev; both VLESS and Trojan data planes remain gated off.
+- Cloudflare Spectrum Worker-origin TCP/UDP is a possible additional route, currently Public Beta and subject to zone plan/availability. A zone must exist in the Cloudflare account before this route can be configured.
+- The current implementation is not accepted for end-user VPN use until protocol handlers, security tests, Cloudflare staging checks, and Android client tests all pass.
+
+See [Cloudflare-only architecture](docs/CLOUDFLARE-ONLY-ARCHITECTURE.md) and [legacy feature map](docs/LEGACY-FEATURE-MAP.md).
+
+
+Before enabling either protocol or planning a commercial launch, read [Release gates and Cloudflare policy review](docs/RELEASE-GATES.md). The audit Worker is intentionally disabled for VPN traffic until those gates are resolved.
