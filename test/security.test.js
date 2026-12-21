@@ -38,6 +38,6 @@ test("rejects malformed, ambiguous, and unsafe upstream values", () => {
 test("compares secrets and rejects different values or invalid inputs", async () => {
   assert.equal(await constantTimeSecretMatch("secret-value", "secret-value"), true);
   assert.equal(await constantTimeSecretMatch("secret-value", "other-value"), false);
-  assert.equal(await constantTimeSecretMatch("", ""), true);
+  assert.equal(await constantTimeSecretMatch("", ""), false);
   assert.equal(await constantTimeSecretMatch(null, "secret-value"), false);
 });
