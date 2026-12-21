@@ -258,3 +258,6 @@ The branch `work/independent-audit-2026-12-21` contains a separately authored Wo
 - The current implementation is not accepted for end-user VPN use until protocol handlers, security tests, Cloudflare staging checks, and Android client tests all pass.
 
 See [Cloudflare-only architecture](docs/CLOUDFLARE-ONLY-ARCHITECTURE.md) and [legacy feature map](docs/LEGACY-FEATURE-MAP.md).
+
+
+Before enabling either protocol or planning a commercial launch, read [Release gates and Cloudflare policy review](docs/RELEASE-GATES.md). The audit Worker is intentionally disabled for VPN traffic until those gates are resolved.
