@@ -77,8 +77,9 @@ Required implementation properties:
 - Cloudflare-only architecture recorded: yes.
 - VPS dependency: none assumed.
 - Legacy source license/provenance cleared: no.
-- Clean-room protocol Worker implemented: no.
-- Test Worker deployed: no.
+- VLESS TCP over WebSocket parser and gated relay handler implemented on the audit branch: yes.
+- Trojan data-plane handler: not implemented.
+- Isolated audit Worker deployed on workers.dev with the VLESS route disabled until private credentials and E2E verification are supplied: yes.
 - Android client end-to-end connection verified: no.
 - Production release approved: no.
 
@@ -87,9 +88,9 @@ This document is an implementation boundary and plan, not a claim that a working
 
 ## Implementation progress (2026-12-21)
 
-- Clean-room health/security scaffold committed on the audit branch: yes.
+- Clean-room health/security scaffold and VLESS TCP WebSocket handler committed on the audit branch: yes.
 - VLESS TCP over WebSocket: parser and relay handler implemented, but intentionally disabled and not yet end-to-end verified.\n- Trojan: not implemented; no support is claimed.
 - Automated local validation: 16 unit tests pass under Node.js 22 (local execution).
 - GitHub Actions includes a live health/readiness smoke test against the isolated audit Worker; latest run must pass before CI is called green.
-- Test Worker deployment: health-only audit Worker deployed; no production route or domain.
+- Test Worker deployment: isolated audit Worker deployed with VLESS route gated off; no production route or domain.
 - Android end-to-end connection: not verified.
