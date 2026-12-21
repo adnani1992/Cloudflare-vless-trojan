@@ -39,7 +39,7 @@ test("rejects wrong UUID and unsupported protocol version", () => {
 });
 
 test("accepts public IPv4 and rejects private IPv4", () => {
-  const valid = new Uint8Array([0, ...uuidBytes, 0, 1, 1, 187, 1, 1, 1, 1]);
+  const valid = new Uint8Array([0, ...uuidBytes, 0, 1, 1, 187, 1, 1, 1, 1, 1]);
   assert.equal(parseVlessRequest(valid, UUID).host, "1.1.1.1");
   const local = new Uint8Array([0, ...uuidBytes, 0, 1, 1, 187, 1, 10, 0, 0, 1]);
   assert.equal(parseVlessRequest(local, UUID).reason, "non_public_destination");
