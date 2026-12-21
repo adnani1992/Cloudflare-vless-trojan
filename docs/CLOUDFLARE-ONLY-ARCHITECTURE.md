@@ -14,17 +14,17 @@ This repository is the standalone Cloudflare VLESS/Trojan project. It is not the
 
 ## Cloudflare-only target topology
 
-1. Cloudflare Worker: handles HTTPS ingress, WebSocket upgrade, authentication, protocol framing, and per-connection outbound TCP using the documented `cloudflare:sockets` API where the destination and port are allowed.
+1. Cloudflare Worker or Pages Function: handles HTTPS ingress, WebSocket upgrade, authentication, protocol framing, and supported relay behavior. The existing README documents VLESS+WS and Trojan+WS on Workers (custom domain) and Pages deployments.
 2. Cloudflare Pages (optional): static configuration/help page only. It is not a protocol data plane.
 3. Worker secrets: private VLESS UUID and/or Trojan password. No credentials in source, repository variables, sample configs, or public defaults.
 4. Worker variables: non-secret feature flags and validated operational settings only.
-5. An explicitly authorized external upstream/proxy endpoint: required for relaying VLESS/Trojan traffic from the Worker to the destination network. It may be a third-party endpoint the owner is authorized to use; it does not have to be a user-owned VPS. Its availability, terms, stability, and ownership must be verified. No endpoint is currently verified.
+5. ProxyIP/upstream: the legacy project treats ProxyIP as optional for some usage, and ships a public third-party default. A user-owned VPS is not required. If a ProxyIP is configured, it must be a reachable endpoint the operator is permitted to use; a public default is an external dependency, not an asset owned by this project. Its availability and terms must be verified. A private/self-hosted proxy is optional, not mandatory.
 6. Cloudflare DNS/custom hostname: configured only after the account, zone, hostname ownership, and intended routing are verified.
 7. Observability: structured logs and traces with credentials, UUIDs, passwords, subscription tokens, and user traffic metadata redacted.
 
 ## Important runtime boundary
 
-Cloudflare Workers are not a general-purpose Linux server. The implementation must use supported Worker APIs and Cloudflare's documented socket/WebSocket capabilities. A public Worker `fetch()` endpoint can accept HTTP/WebSocket traffic; it is not a public raw-TCP listener. Cloudflare's `connect()` handler is for TCP forwarded from another Worker over a service binding, not arbitrary inbound Internet TCP. Outbound TCP via `cloudflare:sockets` is available but restricted: Cloudflare IP ranges and private/local destinations are blocked, and port 25 is blocked. Do not claim direct inbound TCP/UDP or unrestricted egress. Any protocol feature not supported by the selected Worker runtime must be explicitly marked unsupported rather than silently emulated.
+Cloudflare Workers are not a general-purpose Linux server. The implementation must use supported Worker APIs and Cloudflare's documented socket/WebSocket capabilities. A public Worker `fetch()`/Pages Function endpoint can accept HTTP/WebSocket traffic; it is not a public raw-TCP listener. Cloudflare's `connect()` handler is for TCP forwarded from another Worker over a service binding, not arbitrary inbound Internet TCP. Outbound TCP via `cloudflare:sockets` is available but restricted: Cloudflare IP ranges and private/local destinations are blocked, and port 25 is blocked. The existing project's documented client-facing modes are VLESS+WS and Trojan+WS; do not silently claim direct inbound TCP/UDP. Validate the actual relay path and current Cloudflare runtime limits before implementation.
 
 ## Clean-room implementation gate
 
