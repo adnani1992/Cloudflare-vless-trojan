@@ -41,7 +41,7 @@ export function parseProxyEndpoint(input) {
     : rawHost;
 
   const isIpv6 = host.includes(":");
-  const looksLikeIpv4 = /^\\d+(?:\\.\\d+){3}$/.test(host);
+  const looksLikeIpv4 = /^\d+(?:\.\d+){3}$/.test(host);
   const validHost = isIpv6
     ? rawHost.startsWith("[") && rawHost.endsWith("]")
     : (looksLikeIpv4 ? isStrictIpv4(host) : isValidDnsName(host));
