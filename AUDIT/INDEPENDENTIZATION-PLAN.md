@@ -66,7 +66,7 @@ This is an audit record only. No worker source, UUID/password setting, Cloudflar
 ### License review status
 - The main upstream `yonggekkk/Cloudflare-vless-trojan` repository has no SPDX license declared in GitHub metadata and its root LICENSE path was not found. Treat its code as not cleared for redistribution.
 - GitHub metadata reports GPL-2.0 for `ca110us/epeius`, MIT for `emn178/js-sha256`, MIT for `badafans/Cloudflare-IP-SpeedTest`, and GPL-3.0 for `XIU2/CloudflareSpeedTest`.
-- The cited `3Kmfi6HP/EDtunnel` repository could not be resolved through the connected GitHub API at audit time. Its exact source and license remain unverified.
+- The README's historical `3Kmfi6HP/EDtunnel` URL no longer resolves through the connected GitHub API. The current `6Kmfi6HP/EDtunnel` repository declares MIT, and a public fork retaining the older 3Kmfi6HP name also carries an MIT LICENSE. However, the exact commit incorporated into this combined Worker is not pinned in its README, so the MIT license cannot be assumed to cover every copied line without commit-level provenance.
 - Because the upstream project combines components with different licenses, a single MIT file at the top level of the user's copy does not establish redistribution permission for the combined codebase. Do not copy or publish upstream Worker code until provenance, exact component versions, and license compatibility are resolved.
 
 ## Clean-room implementation gate
