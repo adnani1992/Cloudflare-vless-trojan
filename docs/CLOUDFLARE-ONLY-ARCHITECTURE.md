@@ -26,7 +26,11 @@ This repository is the standalone Cloudflare VLESS/Trojan project. It is not the
 
 Cloudflare Workers are not a general-purpose Linux server. The implementation must use supported Worker APIs and Cloudflare's documented socket/WebSocket capabilities. A public Worker `fetch()`/Pages Function endpoint can accept HTTP/WebSocket traffic; it is not a public raw-TCP listener. A Worker's `connect()` handler can receive inbound TCP/UDP only when routed through a Spectrum application (Public Beta); a service binding is another supported forwarding path. It is not automatically exposed as a raw-TCP listener on a workers.dev URL. Outbound TCP via `cloudflare:sockets` is available but restricted: Cloudflare IP ranges and private/local destinations are blocked, and port 25 is blocked. The existing project's documented client-facing modes are VLESS+WS and Trojan+WS. Cloudflare now also documents inbound TCP and UDP to a Worker `connect()` handler through a Spectrum application (Public Beta). For Pro/Business zones without Spectrum Enterprise, current documentation allows one TCP and one UDP Worker-origin application per zone, each on one port; Enterprise zones require the Spectrum Enterprise add-on. The TCP pass-through mode does not terminate TLS at Spectrum. UDP requires a Worker compatibility date of 2026-12-16 or later. This is a separate architecture path from the existing WS modes and must be tested before selecting it. Cloudflare's documented inbound UDP Worker flow can receive, process, and reply on the inbound flow, but cannot open outbound UDP sockets to a backend; therefore it must not be marketed as unrestricted UDP proxying.
 
-## Account-specific deployment blocker\n\nThe connected Cloudflare account's zone inventory returned no zones during the latest read-only check. Therefore no custom hostname or Spectrum application can currently be configured or verified in that account. This is not a VPS requirement; it means a domain zone must be present in Cloudflare before using the documented Spectrum Worker-origin route. Do not create a domain, DNS record, Spectrum app, or production route without the operator's explicit domain choice and approval.\n\n## Account-specific deployment blocker\n\nThe connected Cloudflare account's latest read-only zone inventory returned no zones. Therefore no custom hostname or Spectrum application can currently be configured or verified in that account. This is not a VPS requirement; it means a domain zone must be present in Cloudflare before using the documented Spectrum Worker-origin route. Do not create a domain, DNS record, Spectrum app, or production route without the operator's explicit domain choice and approval.\n\n## Clean-room implementation gate
+## Account-specific deployment blocker
+
+The connected Cloudflare account's latest read-only zone inventory returned no zones. Therefore no custom hostname or Spectrum application can currently be configured or verified in that account. This is not a VPS requirement; it means a domain zone must be present in Cloudflare before using the documented Spectrum Worker-origin route. Do not create a domain, DNS record, Spectrum app, or production route without the operator's explicit domain choice and approval.
+
+## Clean-room implementation gate
 
 The legacy combined Worker source is obfuscated/minified and its principal upstream repository has no declared license. Do not copy, repackage, or commercially redistribute that source until provenance and all component licenses are established. The replacement must be independently authored from protocol specifications and current Cloudflare documentation.
 
@@ -85,7 +89,7 @@ This document is an implementation boundary and plan, not a claim that a working
 
 - Clean-room health/security scaffold committed on the audit branch: yes.
 - VLESS/Trojan data-plane handlers: not implemented yet; no live protocol capability is claimed.
-- Automated local validation: 9 tests pass in Node.js 22.
-- GitHub Actions validation: latest run is pending/in progress at the time of this update.
+- Automated local validation: 8 unit tests are defined; prior pass claim was not supported by a completed CI run. CI verification is pending.
+- GitHub Actions validation: verify the latest run before treating the branch as passing.
 - Test Worker deployment: not performed.
 - Android end-to-end connection: not verified.
