@@ -88,10 +88,13 @@ This document is an implementation boundary and plan, not a claim that a working
 
 ## Implementation progress (2026-12-21)
 
-- Clean-room health/security scaffold and VLESS TCP WebSocket handler committed on the audit branch: yes.
-- VLESS TCP over WebSocket: parser and relay handler implemented, but intentionally disabled and not yet end-to-end verified.
-- Trojan: not implemented; no support is claimed.
+- Clean-room health/security scaffold plus VLESS and Trojan TCP WebSocket handlers committed on the audit branch: yes.
+- VLESS TCP over WebSocket: parser and relay handler implemented, intentionally disabled pending private UUID and end-to-end verification.
+- Trojan TCP over WebSocket: parser, SHA-224 password authentication, and relay handler implemented, intentionally disabled pending private password and end-to-end verification.
+- UDP transport: not implemented; outbound UDP proxying is not claimed.
 - Automated local validation: 22 unit tests pass under Node.js 22 (local execution); SHA-224 cross-checked against Node crypto for four inputs.
 - GitHub Actions includes a live health/readiness smoke test against the isolated audit Worker; latest run must pass before CI is called green.
 - Test Worker deployment: isolated audit Worker deployed at `adnani-vless-trojan-audit.tir140412.workers.dev`; VLESS and Trojan routes are gated off; no production route or custom domain.
-- Android end-to-end connection: not verified.\n- Cloudflare Worker secret bindings: none configured.\n- Cloudflare account Zone: none found in latest inventory.
+- Android end-to-end connection: not verified.
+- Cloudflare Worker secret bindings: none configured.
+- Cloudflare account Zone: none found in latest inventory.
